@@ -1,3 +1,6 @@
 feedparser
 pyyaml
 pytest
+kokoro-onnx
+soundfile
+numpy

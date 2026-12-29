@@ -47,7 +47,8 @@ Abre la documentación oficial y haz una o dos búsquedas de un caso real. Cuent
 1. **Qué es** y qué problema resuelve.
 2. **Cómo se usa a día de hoy**: quién y para qué, con enlace. Si solo hay demos o documentación, se dice. No se inventan casos.
 3. **Cómo probarla** en diez minutos.
-4. **Cuándo no compensa**, qué versión pide y si está en beta.
+4. **Seguridad**, siempre: qué puede salir mal, con un ejemplo que se entienda, y qué hacer para evitarlo (dos o tres medidas concretas). Busca primero lo que recomienda la documentación oficial. Si el riesgo es bajo, se dice en una frase; no se inventan peligros.
+5. **Cuándo no compensa**, qué versión pide y si está en beta.
 
 **Se explica como a alguien que empieza**, aunque el oyente sea técnico:
 - Arranca por el problema, con una situación cotidiana, y no por la definición.
