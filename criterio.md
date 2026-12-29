@@ -27,7 +27,7 @@ Los topes son máximos. Un día con una sola cosa buena es un episodio corto, no
 
 ## La joya
 
-De 3 a 4 minutos sobre algo que **ya existe**, es muy útil y el oyente probablemente no conoce. No tiene que ser novedad. Si no hay una buena, ese día no hay joya: mejor eso que relleno.
+De 4 a 6 minutos sobre algo que **ya existe**, es muy útil y el oyente probablemente no conoce. No tiene que ser novedad. Si no hay una buena, ese día no hay joya: mejor eso que relleno.
 
 ### Prueba de joya
 
@@ -39,7 +39,7 @@ Tiene que cumplir las cuatro:
 
 ### Elegir la de hoy
 
-`python joyas.py <memoria>/joyas.yaml siguiente` da tres, sin repetir el área de la última. Quédate con la primera, salvo que otra enlace con un tema del día. Comprueba en `episodios/` que no se haya contado ya como noticia; si salió, cuenta solo lo que faltó. Si la propuso el oyente, ya sabe que existe: ve directo a cómo funciona.
+`python joyas.py <memoria>/joyas.yaml siguiente` da tres, sin repetir el área de la última. Quédate con la primera, salvo que otra enlace con un tema del día. Comprueba en `episodios/` que no se haya contado ya como noticia; si salió, cuenta solo lo que faltó. Si la propuso el oyente, ya sabe que existe: no se la presentes como un descubrimiento, pero explícala igual desde cero.
 
 ### Prepararla
 
@@ -48,6 +48,14 @@ Abre la documentación oficial y haz una o dos búsquedas de un caso real. Cuent
 2. **Cómo se usa a día de hoy**: quién y para qué, con enlace. Si solo hay demos o documentación, se dice. No se inventan casos.
 3. **Cómo probarla** en diez minutos.
 4. **Cuándo no compensa**, qué versión pide y si está en beta.
+
+**Se explica como a alguien que empieza**, aunque el oyente sea técnico:
+- Arranca por el problema, con una situación cotidiana, y no por la definición.
+- Cada término se explica la primera vez que sale, también los que parezcan obvios (servidor, evento, webhook). Una comparación de la vida diaria antes que una con otra tecnología.
+- Un único ejemplo, contado paso a paso de principio a fin: qué pasa primero, quién avisa a quién y qué hace después.
+- Una de las dos voces hace las preguntas que haría un novato y repite con sus palabras lo que ha entendido.
+- Más explicación, no más datos. Si no cabe todo, se quitan cosas; no se explica más deprisa.
+- Cierra con un resumen de dos o tres frases.
 
 Si la página no abre o ya no está vigente, pasa a la siguiente. Tras dos fallos, episodio sin joya.
 
