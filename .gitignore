@@ -1,25 +1,22 @@
-# --- Credenciales y secretos (NUNCA subir a git) ---
+# Datos personales y secretos: viven en el repo privado de memoria o en variables de entorno, nunca aquí
+perfil.yaml
+feedback.md
+visto.jsonl
+cola.json
+estado.json
+episodios/
 .env
-credentials.json        # client secret OAuth descargado de Google Cloud
-token.json              # token de usuario generado tras el primer login
 *.pem
 *.key
 
-# --- Salida generada ---
-podcasts_diarios/*       # podcasts .mp3 y guiones generados
-output/                 # carpeta legacy por si OUTPUT_DIR la sobreescribe
+# Salidas
+salida/
+*.salud.json
+*.marcas.json
+*.mp3
+*.wav
 
-# --- Python ---
+# Python
 __pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-env/
 .pytest_cache/
-
-# --- IDE ---
-.idea/
-.vscode/
-credentials.json
-token.json
+.venv/

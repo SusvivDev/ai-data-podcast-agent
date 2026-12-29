@@ -1,0 +1,91 @@
+# Catálogo de fuentes. Añadir una fuente = añadir un bloque aquí; no hace falta tocar el código.
+#   tipo:      rss | changelog | hashicorp_release | anthropic_news | spark_news | kev | hn | hf_papers | catalogo
+#   capa:      stack | laboratorio | seguridad | analisis | papers | datos | comunidad | cursos
+#   incluir / excluir: expresiones regulares sobre título + etiquetas + resumen (sin distinguir mayúsculas)
+#   max:       tope de elementos por ejecución (los más recientes, o los más votados en hn y papers)
+
+# Tecnologías del stack. Filtra las fuentes de seguridad, que si no son un torrente.
+stack: 'databricks|unity catalog|spark|delta lake|azure|entra|key vault|terraform|opentofu|hashicorp|vault|claude|anthropic|\bmcp\b|model context protocol|github actions|supply.chain|pypi|\bnpm\b|\bpip\b|python'
+
+# Marca candidatos a alerta. No decide: solo sube la mano para que el filtro editorial los mire primero.
+alerta: 'retir(e|ed|ement|ing)|deprecat|breaking change|end of (life|support)|no longer|will be removed|upcoming change|action required|CVE-\d|vulnerab|compromis|malicious|malware|security update|leak|breach|backdoor|outage|incident'
+
+fuentes:
+  # --- Stack ---
+  - {id: claude-code, nombre: Claude Code, capa: stack, tipo: changelog, url: 'https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md', cabecera: '^## (\d+\.\d+\.\d+)', npm: '@anthropic-ai/claude-code', enlace: 'https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md', excluir_lineas: '^- (Fixed|Bug fixes|Improved)', max: 8}
+  - {id: claude-api, nombre: Claude Platform, capa: stack, tipo: changelog, url: 'https://platform.claude.com/docs/en/release-notes/overview.md', cabecera: '^### (.+)$', enlace: 'https://platform.claude.com/docs/en/release-notes/overview'}
+  - {id: anthropic, nombre: Anthropic, capa: stack, tipo: anthropic_news, url: 'https://www.anthropic.com/news'}
+  - {id: claude-blog, nombre: Blog de Claude, capa: stack, tipo: rss, url: 'https://claude.com/blog/rss.xml'}
+  - {id: mcp, nombre: MCP, capa: stack, tipo: rss, url: 'https://blog.modelcontextprotocol.io/index.xml'}
+  - {id: databricks-notas, nombre: Notas de versión de Azure Databricks, capa: stack, tipo: rss, url: 'https://learn.microsoft.com/en-us/azure/databricks/feed.xml', excluir: 'lakewatch|now available in [a-z]+(east|west|north|south|central)|compliance secur', max: 20}
+  - {id: databricks-blog, nombre: Blog de Databricks, capa: datos, tipo: rss, url: 'https://www.databricks.com/feed'}
+  - {id: azure, nombre: Azure Updates, capa: stack, tipo: rss, url: 'https://www.microsoft.com/releasecommunications/api/v2/azure/rss', incluir: 'databricks|key vault|firewall|private (link|endpoint)|network security|virtual network|data lake|blob|storage account|data factory|fabric|entra|monitor|foundry|openai|event hubs|retire'}
+  - {id: tf-azurerm, nombre: Provider azurerm, capa: stack, tipo: changelog, url: 'https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/main/CHANGELOG.md', cabecera: '^## (\d+\.\d+\.\d+ \(.+\))', enlace: 'https://github.com/hashicorp/terraform-provider-azurerm/blob/main/CHANGELOG.md', excluir_lineas: 'dependencies:'}
+  - {id: tf-databricks, nombre: Provider databricks, capa: stack, tipo: changelog, url: 'https://raw.githubusercontent.com/databricks/terraform-provider-databricks/main/CHANGELOG.md', cabecera: '^## Release (v.+)$', enlace: 'https://github.com/databricks/terraform-provider-databricks/blob/main/CHANGELOG.md'}
+  - {id: terraform, nombre: Terraform CLI, capa: stack, tipo: hashicorp_release, url: 'https://api.releases.hashicorp.com/v1/releases/terraform?limit=10'}
+  - {id: hashicorp-seg, nombre: Boletines de HashiCorp, capa: stack, tipo: rss, url: 'https://discuss.hashicorp.com/c/security.rss', siempre_alerta: true}
+  - {id: azure-estado, nombre: Estado de Azure, capa: stack, tipo: rss, url: 'https://azure.status.microsoft/en-us/status/feed/', siempre_alerta: true, vacio_ok: true}
+  - {id: opentofu, nombre: OpenTofu, capa: stack, tipo: rss, url: 'https://opentofu.org/blog/rss.xml'}
+  - {id: spark, nombre: Apache Spark, capa: stack, tipo: spark_news, url: 'https://spark.apache.org/news/index.html'}
+  - {id: python, nombre: Python Insider, capa: stack, tipo: rss, url: 'https://blog.python.org/feeds/posts/default'}
+  - {id: langchain, nombre: LangChain, capa: stack, tipo: rss, url: 'https://www.langchain.com/blog/rss.xml'}
+  - {id: ms-agent, nombre: Microsoft Agent Framework, capa: stack, tipo: rss, url: 'https://devblogs.microsoft.com/agent-framework/feed/'}
+
+  # --- Laboratorios ---
+  - {id: openai, nombre: OpenAI, capa: laboratorio, tipo: rss, url: 'https://openai.com/news/rss.xml', max: 8}
+  - {id: deepmind, nombre: Google DeepMind, capa: laboratorio, tipo: rss, url: 'https://deepmind.google/blog/rss.xml', max: 8}
+
+  # --- Seguridad (filtrada por el stack) ---
+  - {id: kev, nombre: CISA KEV, siempre_alerta: true, capa: seguridad, tipo: kev, url: 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json', solo_stack: true}
+  - {id: msrc, nombre: MSRC, capa: seguridad, tipo: rss, url: 'https://api.msrc.microsoft.com/update-guide/rss', incluir: 'azure|databricks|entra|key vault|github|visual studio code', excluir: 'chromium|azure linux|azl3|cbl', max: 8}
+  - {id: bleeping, nombre: BleepingComputer, capa: seguridad, tipo: rss, url: 'https://www.bleepingcomputer.com/feed/', solo_stack: true}
+  - {id: socket, nombre: Socket, capa: seguridad, tipo: rss, url: 'https://socket.dev/api/blog/feed.atom', solo_stack: true}
+  - {id: wiz, nombre: Wiz, capa: seguridad, tipo: rss, url: 'https://www.wiz.io/feed/rss.xml', solo_stack: true, max: 5}
+
+  # --- Análisis ---
+  - {id: latent, nombre: Latent Space y AINews, capa: analisis, tipo: rss, url: 'https://www.latent.space/feed'}
+  - {id: willison, nombre: Simon Willison, capa: analisis, tipo: rss, url: 'https://simonwillison.net/atom/everything/', max: 8}
+  - {id: pragmatic, nombre: The Pragmatic Engineer, capa: analisis, tipo: rss, url: 'https://newsletter.pragmaticengineer.com/feed'}
+  - {id: import-ai, nombre: Import AI, capa: analisis, tipo: rss, url: 'https://jack-clark.net/feed/'}
+  - {id: interconnects, nombre: Interconnects, capa: analisis, tipo: rss, url: 'https://www.interconnects.ai/feed'}
+  - {id: raschka, nombre: Ahead of AI, capa: analisis, tipo: rss, url: 'https://magazine.sebastianraschka.com/feed'}
+
+  # --- Datos ---
+  - {id: dew, nombre: Data Engineering Weekly, capa: datos, tipo: rss, url: 'https://www.dataengineeringweekly.com/feed'}
+  - {id: dbt, nombre: Analytics Engineering Roundup, capa: datos, tipo: rss, url: 'https://roundup.getdbt.com/feed'}
+  - {id: tds, nombre: Towards Data Science, capa: datos, tipo: rss, url: 'https://towardsdatascience.com/feed/', max: 8}
+  - {id: infoq, nombre: InfoQ, capa: datos, tipo: rss, url: 'https://feed.infoq.com/ai-ml-data-eng/', max: 8}
+  - {id: netflix, nombre: Netflix, capa: datos, tipo: rss, url: 'https://netflixtechblog.com/feed'}
+  - {id: airbnb, nombre: Airbnb, capa: datos, tipo: rss, url: 'https://medium.com/feed/airbnb-engineering'}
+
+  # --- Papers: ranking semanal + blogs de investigación, donde los autores explican sus propios papers ---
+  - {id: papers, nombre: Hugging Face Papers, capa: papers, tipo: hf_papers, url: 'https://huggingface.co/api/daily_papers', min_votos: 40, max: 10, incluir: 'agent|harness|\btools?\b|memory|kv.?cache|context|attention|quantiz|inference|retriev|\brag\b|\bsql\b|database|tabular|\bcod(e|ing)\b|training engine|open.?weight|technical report', excluir: 'video|robot|embodied|\b3d\b|image|protein|molecul|speech|audio|medical'}
+  - {id: anthropic-inv, nombre: Investigación de Anthropic, capa: papers, tipo: anthropic_news, url: 'https://www.anthropic.com/research'}
+  - {id: anthropic-ing, nombre: Ingeniería de Anthropic, capa: papers, tipo: anthropic_news, url: 'https://www.anthropic.com/engineering'}
+  - {id: google-inv, nombre: Google Research, capa: papers, tipo: rss, url: 'https://research.google/blog/rss/'}
+  - {id: ms-inv, nombre: Microsoft Research, capa: papers, tipo: rss, url: 'https://www.microsoft.com/en-us/research/feed/'}
+  - {id: apple-inv, nombre: Apple ML Research, capa: papers, tipo: rss, url: 'https://machinelearning.apple.com/rss.xml', max: 5}
+  - {id: bair, nombre: Berkeley BAIR, capa: papers, tipo: rss, url: 'https://bair.berkeley.edu/blog/feed.xml'}
+  - {id: murat, nombre: Murat Demirbas (papers de bases de datos), capa: papers, tipo: rss, url: 'https://muratbuffalo.blogspot.com/feeds/posts/default'}
+  - {id: hf-blog, nombre: Blog de Hugging Face, capa: papers, tipo: rss, url: 'https://huggingface.co/blog/feed.xml', max: 5}
+
+  # --- Cursos: no tienen feed; se compara el catálogo con el de la última vez ---
+  - {id: harvard, nombre: Harvard (gratis), capa: cursos, tipo: catalogo, url: 'https://pll.harvard.edu/catalog/free', base: 'https://pll.harvard.edu', patron: 'pll\.harvard\.edu(/course/[a-z0-9-]+)', paginas: 5, incluir: '\bai\b|artificial|machine learning|\bdata\b|python|cs50|programming|computer|statistic|\bsql\b|cyber|tinyml|\br\b'}
+  - {id: deeplearning, nombre: DeepLearning.AI, capa: cursos, tipo: catalogo, url: 'https://www.deeplearning.ai/sitemap.xml', base: 'https://www.deeplearning.ai', patron: '(/courses/[a-z0-9-]+)'}
+  - {id: anthropic-academy, nombre: Academia de Anthropic, capa: cursos, tipo: catalogo, url: 'https://anthropic.skilljar.com/', base: 'https://anthropic.skilljar.com', patron: 'href="(/[a-z0-9-]+)"'}
+  - {id: hf-learn, nombre: Cursos de Hugging Face, capa: cursos, tipo: catalogo, url: 'https://huggingface.co/learn', base: 'https://huggingface.co', patron: 'href="(/learn/[a-z0-9-]+)'}
+
+  # --- Comunidad ---
+  - {id: hn, nombre: Hacker News, capa: comunidad, tipo: hn, url: 'https://hn.algolia.com/api/v1/search', min_votos: 120, max: 12, incluir: '\bai\b|\bllms?\b|agent|claude|anthropic|openai|gemini|gpt|\bmcp\b|databricks|spark|terraform|opentofu|azure|duckdb|postgres|iceberg|parquet|\bdata\b|kafka|airflow|\bdbt\b|python|supply.chain|github|inference|transformer'}
+
+# Ofertas con fecha de caducidad (cursos, certificaciones, vales). Casi ninguna se anuncia en un feed legible,
+# así que el agente hará estas búsquedas web. Se avisan el día que se encuentran, sin esperar al viernes.
+# (El escaneo no usa este bloque: lo leerá la skill.)
+busquedas_ofertas:
+  cada_dias: 2
+  consultas:
+    - 'Databricks Advanced Learning Festival {mes} {anio}'
+    - 'free AI data engineering course certificate limited time {mes} {anio}'
+    - 'Harvard MIT Stanford free AI course enrollment deadline {mes} {anio}'
+    - 'Microsoft Azure free certification voucher challenge {mes} {anio}'
+  exigir: 'página oficial del organizador, fecha límite y qué es gratis de verdad (curso, certificado o examen)'
