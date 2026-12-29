@@ -25,6 +25,18 @@ Junta primero lo que sea la misma historia, aunque venga en varias entradas: tre
 
 Los topes son máximos. Un día con una sola cosa buena es un episodio corto, no uno relleno. La marca `alerta` del escaneo es una pista: puede sobrar o faltar.
 
+## La joya
+
+Una sección fija de 3 o 4 minutos sobre algo que **ya existe** y merece la pena conocer. No sale del escaneo, sino de `joyas.yaml`, en la memoria. No necesita ser novedad; sí que el oyente probablemente no la conozca. Los días flojos puede durar más.
+
+Cuenta cuatro cosas:
+1. **Qué es** y qué problema resuelve.
+2. **Cómo se usa a día de hoy**: quién la usa y para qué, con casos reales y su enlace. Si solo hay demos o ejemplos de la documentación, se dice así. No se inventan casos.
+3. **Cómo probarla** en diez minutos.
+4. **Cuándo no compensa**, y si está en beta.
+
+Elige una pendiente, dando prioridad a las que pidió el oyente y a las que enlacen con un tema del día. Comprueba en la fuente que sigue vigente. Al acabar el episodio, márcala como contada con la fecha. Si quedan menos de cinco pendientes, propón nuevas a partir de la documentación de su stack.
+
 ## Paso 2. Leer la fuente original
 
 Lee entera la fuente de cada alerta, tema a fondo, paper y radar (de 5 a 8 lecturas en total). El resumen del escaneo no basta.
@@ -53,7 +65,7 @@ Lee entera la fuente de cada alerta, tema a fondo, paper y radar (de 5 a 8 lectu
 
 ## Salida
 
-Un JSON con `alertas`, `a_fondo`, `radar`, `paper`, `trinchera`, `cursos`, `breves`, `cola` y `descartes`. En cada tema:
+Un JSON con `alertas`, `a_fondo`, `radar`, `paper`, `trinchera`, `joya`, `cursos`, `breves`, `cola` y `descartes`. En cada tema:
 
 - `n`: números de los candidatos que agrupa
 - `titulo`: en español, con el hecho y no con el gancho
