@@ -2,7 +2,7 @@
 
 Un agente que cada mañana laborable investiga qué ha pasado en IA e ingeniería de datos, se queda con lo que importa y lo cuenta en un podcast a dos voces en español, con unas notas escritas y enlaces.
 
-> **En construcción.** De momento funciona el primer paso, el escaneo de fuentes.
+> **En construcción.** De momento están el escaneo de fuentes y el [criterio editorial](criterio.md) con el que se elige qué contar.
 
 ## Por qué hay una v2
 
