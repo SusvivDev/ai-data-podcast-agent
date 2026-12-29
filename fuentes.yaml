@@ -17,6 +17,8 @@ fuentes:
   - {id: anthropic, nombre: Anthropic, capa: stack, tipo: anthropic_news, url: 'https://www.anthropic.com/news'}
   - {id: claude-blog, nombre: Blog de Claude, capa: stack, tipo: rss, url: 'https://claude.com/blog/rss.xml'}
   - {id: mcp, nombre: MCP, capa: stack, tipo: rss, url: 'https://blog.modelcontextprotocol.io/index.xml'}
+  - {id: mcp-spec, nombre: Especificación de MCP, capa: stack, tipo: catalogo, url: 'https://modelcontextprotocol.io/llms.txt', base: 'https://modelcontextprotocol.io', patron: 'modelcontextprotocol\.io(/(?:seps/\d[^)\s]*|extensions/[^)\s]+|specification/20\d\d-\d\d-\d\d/changelog))\.md', titulo_ruta: true, aviso: 'Página nueva en la web oficial de MCP: versión de la especificación, extensión o propuesta de cambio (SEP). Mirar su estado: una propuesta puede no estar aprobada'}
+  - {id: a2a, nombre: A2A, capa: stack, tipo: changelog, url: 'https://raw.githubusercontent.com/a2aproject/A2A/main/CHANGELOG.md', cabecera: '^## \[([\d.]+)\].*$', enlace: 'https://github.com/a2aproject/A2A/blob/main/CHANGELOG.md'}
   - {id: databricks-notas, nombre: Notas de versión de Azure Databricks, capa: stack, tipo: rss, url: 'https://learn.microsoft.com/en-us/azure/databricks/feed.xml', excluir: 'lakewatch|now available in [a-z]+(east|west|north|south|central)|compliance secur', max: 20}
   - {id: databricks-blog, nombre: Blog de Databricks, capa: datos, tipo: rss, url: 'https://www.databricks.com/feed'}
   - {id: azure, nombre: Azure Updates, capa: stack, tipo: rss, url: 'https://www.microsoft.com/releasecommunications/api/v2/azure/rss', incluir: 'databricks|key vault|firewall|private (link|endpoint)|network security|virtual network|data lake|blob|storage account|data factory|fabric|entra|monitor|foundry|openai|event hubs|retire'}

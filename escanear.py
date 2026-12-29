@@ -89,7 +89,7 @@ def leer_changelog(f, desde, hasta):
         raise ValueError("no se reconoce ninguna versión: ¿ha cambiado el formato?")
     for i, m in enumerate(cortes):
         version = m[1].strip()
-        fecha = iso(fechas[version]) if version in fechas else fecha_texto(version)
+        fecha = iso(fechas[version]) if version in fechas else fecha_texto(m[0])
         if not fecha:
             continue
         cuerpo = texto[m.end(): cortes[i + 1].start() if i + 1 < len(cortes) else None]
@@ -173,7 +173,7 @@ def leer_hf_papers(f, desde, hasta):
                            _tags=" ".join(p.get("ai_keywords") or []), _reciente=True)
 
 def leer_catalogo(f, desde, hasta):
-    """Catálogos de cursos sin feed: saca los enlaces; main() los compara con los ya conocidos."""
+    """Índices sin feed (cursos, propuestas de MCP): saca los enlaces; main() los compara con los ya conocidos."""
     vistos = {}
     for n in range(f.get("paginas", 1)):
         t = bajar(f["url"] + (f"?page={n}" if n else "")).decode("utf-8", "replace")
@@ -181,9 +181,11 @@ def leer_catalogo(f, desde, hasta):
             if f.get("incluir") is None or re.search(f["incluir"], ruta.rsplit("/", 1)[-1].replace("-", " "), re.I):
                 vistos[ruta] = 1
     if not vistos:
-        raise ValueError("no se encuentran cursos: ¿ha cambiado la página?")
+        raise ValueError("no se encuentran enlaces: ¿ha cambiado la página?")
     for ruta in vistos:
-        yield elem(ruta.rstrip("/").rsplit("/", 1)[-1].replace("-", " ").capitalize(), f["base"] + ruta, hasta)
+        partes = ruta.strip("/").split("/")
+        nombre = " ".join(partes if f.get("titulo_ruta") else partes[-1:])
+        yield elem(re.sub(r"[-\s]+", " ", nombre).capitalize(), f["base"] + ruta, hasta)
 
 LECTORES = {k[5:]: v for k, v in globals().items() if k.startswith("leer_")}
 
@@ -204,8 +206,8 @@ def leer_fuente(f, cfg, desde, hasta, vistos, conocidos):
     if f["tipo"] == "catalogo":
         urls = {e["url"] for e in todos}
         nuevos = [e for e in todos if e["url"] not in conocidos] if conocidos else []
-        salud = {"ok": True, "cursos": len(urls), "nuevos": len(nuevos)} | ({} if conocidos else {"primera_vez": True})
-        return [{"fuente": f["nombre"], "capa": f["capa"], **e, "resumen": "Curso nuevo en el catálogo"} for e in nuevos], salud | {"_urls": sorted(urls)}
+        salud = {"ok": True, "enlaces": len(urls), "nuevos": len(nuevos)} | ({} if conocidos else {"primera_vez": True})
+        return [{"fuente": f["nombre"], "capa": f["capa"], **e, "resumen": f.get("aviso", "Curso nuevo en el catálogo")} for e in nuevos], salud | {"_urls": sorted(urls)}
     fechas = [e["fecha"] for e in todos if e["fecha"] <= hasta]
     salud = {"ok": True, "ultima": max(fechas).date().isoformat() if fechas else None}
     out, titulos = [], set()
@@ -299,7 +301,7 @@ def main():
         for k, urls in json.loads(o.marcar.with_name(o.marcar.stem + ".marcas.json").read_text())["catalogos"].items():
             catalogos[k] = sorted({*catalogos.get(k, []), *urls})  # sumar, no sustituir: una página a medias no borra
         o.estado.write_text(json.dumps({"vistos": vistos, "catalogos": catalogos}, indent=0, sort_keys=True))
-        return print(f"{len(vistos)} noticias y {sum(map(len, catalogos.values()))} cursos en el estado")
+        return print(f"{len(vistos)} noticias y {sum(map(len, catalogos.values()))} enlaces de catálogo en el estado")
     if not o.salida: a.error("falta --salida")
 
     local = lambda t: datetime.fromisoformat(t).replace(tzinfo=MADRID).astimezone(UTC)
