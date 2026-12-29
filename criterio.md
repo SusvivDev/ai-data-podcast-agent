@@ -27,15 +27,49 @@ Los topes son máximos. Un día con una sola cosa buena es un episodio corto, no
 
 ## La joya
 
-Una sección fija de 3 o 4 minutos sobre algo que **ya existe** y merece la pena conocer. No sale del escaneo, sino de `joyas.yaml`, en la memoria. No necesita ser novedad; sí que el oyente probablemente no la conozca. Los días flojos puede durar más.
+De 3 a 4 minutos sobre algo que **ya existe**, es muy útil y el oyente probablemente no conoce. No tiene que ser novedad. Si no hay una buena, ese día no hay joya: mejor eso que relleno.
 
-Cuenta cuatro cosas:
+### Prueba de joya
+
+Tiene que cumplir las cuatro:
+1. Resuelve un problema concreto que se puede decir en una frase.
+2. No sale en los «primeros pasos» de la herramienta ni es su función principal.
+3. Cambia una forma habitual de trabajar o quita un paso.
+4. Se puede probar en unos diez minutos.
+
+### Elegir la de hoy
+
+`python joyas.py <memoria>/joyas.yaml siguiente` da tres, sin repetir el área de la última. Quédate con la primera, salvo que otra enlace con un tema del día. Comprueba en `episodios/` que no se haya contado ya como noticia; si salió, cuenta solo lo que faltó. Si la propuso el oyente, ya sabe que existe: ve directo a cómo funciona.
+
+### Prepararla
+
+Abre la documentación oficial y haz una o dos búsquedas de un caso real. Cuenta:
 1. **Qué es** y qué problema resuelve.
-2. **Cómo se usa a día de hoy**: quién la usa y para qué, con casos reales y su enlace. Si solo hay demos o ejemplos de la documentación, se dice así. No se inventan casos.
+2. **Cómo se usa a día de hoy**: quién y para qué, con enlace. Si solo hay demos o documentación, se dice. No se inventan casos.
 3. **Cómo probarla** en diez minutos.
-4. **Cuándo no compensa**, y si está en beta.
+4. **Cuándo no compensa**, qué versión pide y si está en beta.
 
-Elige una pendiente, dando prioridad a las que pidió el oyente y a las que enlacen con un tema del día. Comprueba en la fuente que sigue vigente. Al acabar el episodio, márcala como contada con la fecha. Si quedan menos de cinco pendientes, propón nuevas a partir de la documentación de su stack.
+Si la página no abre o ya no está vigente, pasa a la siguiente. Tras dos fallos, episodio sin joya.
+
+### Al acabar
+
+Márcala con `contada` en el mismo commit que las notas del episodio. Si el oyente dice que ya la conocía, `sabida`, y apunta el tema en `conoce`, en el perfil.
+
+### Reponer
+
+Solo si `siguiente` imprime `REPONER`, y siempre **después** de entregar el episodio:
+1. Lee **un solo** índice, el del área que indica el aviso, y abre como mucho 5 páginas.
+2. Pasa cada candidata por la prueba de joya y mira `conoce` en el perfil.
+3. Compárala por significado con la salida de `claves`: el script solo detecta el mismo enlace o el mismo nombre, no la misma idea dicha de otra forma. Pon en `alias` todos los nombres que tenga, también los antiguos.
+4. Añádelas con `anadir`.
+
+| Área | Dónde buscar |
+|---|---|
+| Claude Code | `https://code.claude.com/docs/llms.txt` |
+| MCP | `https://modelcontextprotocol.io/llms.txt`, solo la versión vigente y las extensiones |
+| Databricks y PySpark | `https://docs.databricks.com/llms.txt`; confirmar en la documentación de Azure que existe allí |
+| Terraform | Documentación del lenguaje en `developer.hashicorp.com/terraform/language` |
+| Azure | Búsqueda web en `learn.microsoft.com`: su índice no sirve |
 
 ## Paso 2. Leer la fuente original
 
